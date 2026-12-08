@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store — sauravhhh</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fafafa; color: #1a1a1a; }
+  header { background: #141414; color: #fff; padding: 28px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 32px; letter-spacing: 0.5px; }
+  header p { margin: 8px 0 0; color: #bbb; font-size: 15px; }
+  header a { color: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  .surprise { text-align: center; margin: 8px 0 28px; }
+  .surprise button { background: #141414; color: #fff; border: none; border-radius: 999px; padding: 12px 26px; font-size: 16px; cursor: pointer; }
+  .surprise button:hover { background: #333; }
+  #pick { margin: 0 auto 28px; max-width: 520px; display: none; }
+  #pick .card { border: 2px solid #141414; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; display: block; }
+  .card .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .price { font-size: 18px; font-weight: 700; }
+  .buy { margin-top: auto; display: inline-block; text-align: center; background: #141414; color: #fff; text-decoration: none; border-radius: 8px; padding: 10px 16px; font-size: 15px; }
+  .buy:hover { background: #333; }
+  .note { text-align: center; color: #777; font-size: 13px; margin-top: 32px; }
+  .note a { color: #555; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Store</h1>
+  <p>sauravhhh — merch, printed &amp; shipped by Printify</p>
+</header>
+<main>
+  <div class="surprise">
+    <button id="surpriseBtn" type="button">🎲 Surprise me</button>
+  </div>
+  <div id="pick"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Secure checkout on Printify. <a href="https://sauravhhh.printify.me/" target="_blank" rel="noopener">Visit the full shop on Printify</a></p>
+</main>
+<script>
+var PRODUCTS = [
+  {
+    name: "Mon Jay Bengali Typography T-Shirt",
+    price: "$22.99",
+    url: "https://sauravhhh.printify.me/product/32174391",
+    img: "https://images-api.printify.com/mockup/6aaf71aef87d4f73e902d022/12124/102005/mon-jay-bengali-typography-t-shirt.jpg?camera_label=front-2"
+  },
+  {
+    name: "American Heritage Eagle Crest mug | Accent Coffee Mug 11/15oz",
+    price: "$17.22",
+    url: "https://sauravhhh.printify.me/product/32156873",
+    img: "https://images-api.printify.com/mockup/6aaee12b912dcbf2830fb568/105887/102753/american-heritage-eagle-crest-mug-accent-coffee-mug-1115oz.jpg?camera_label=front&revision=1789846339481&s=2048"
+  }
+];
+
+function cardHTML(p) {
+  return '<article class="card">' +
+    '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, '&quot;') + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+    '<div class="body"><h2>' + p.name + '</h2>' +
+    '<div class="price">' + p.price + '</div>' +
+    '<a class="buy" href="' + p.url + '" target="_blank" rel="noopener">View &amp; Buy</a></div></article>';
+}
+
+var grid = document.getElementById('grid');
+grid.innerHTML = PRODUCTS.map(cardHTML).join('');
+
+document.getElementById('surpriseBtn').addEventListener('click', function () {
+  var p = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+  var pick = document.getElementById('pick');
+  pick.innerHTML = '<p style="text-align:center;margin:0 0 8px;font-weight:600;">Your random pick:</p>' + cardHTML(p);
+  pick.style.display = 'block';
+  pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
